@@ -15,7 +15,7 @@ A command-line tool to track your stock portfolio and get AI-powered investment 
 ### Core Features
 - 📊 **Portfolio Management**: Add and remove stock positions with purchase prices
 - 💹 **Real-time Data**: Fetch current stock prices using Twelve Data API
-- 🤖 **AI Analysis**: Get intelligent insights using Groq's LLM (openai/gpt-oss-120b)
+- 🤖 **AI Analysis**: Get intelligent insights using SubQ Savant 1.4 (`subq-savant-1.4`)
 - 📧 **Email Reports**: Send HTML-formatted reports with AI analysis via email
 - ⚡ **Smart Caching**: 15-minute cache to reduce API calls
 - 🐳 **Docker Support**: Containerized deployment with automated scheduled reports
@@ -63,7 +63,7 @@ pip install -e .
 ### 1. Configure API Keys
 
 ```bash
-# Setup Groq API key for AI analysis
+# Setup SubQ API key for AI analysis
 stock-tracker setup-ai
 
 # Setup Twelve Data API key for stock data
@@ -74,7 +74,7 @@ stock-tracker setup-email
 ```
 
 **Get Free API Keys:**
-- Groq: https://console.groq.com/
+- SubQ: https://console.subq.ai/
 - Twelve Data: https://twelvedata.com/
 
 ### 2. Add Stock Positions
@@ -126,7 +126,7 @@ stock-tracker ai-report [--email EMAIL]
 ### Configuration
 
 ```bash
-# Configure Groq API key
+# Configure SubQ API key
 stock-tracker setup-ai
 
 # Configure Twelve Data API key
@@ -277,7 +277,7 @@ Total Gain/Loss: +$1,161.00 (+10.2%)
 
 1. **Configure GitHub Secrets** (Settings → Secrets → Actions):
    ```
-   GROQ_API_KEY
+   SUBQ_API_KEY
    TWELVEDATA_API_KEY
    TAVILY_API_KEY
    EMAIL_SMTP_SERVER
@@ -324,7 +324,7 @@ docker run --rm stock-tracker:latest report
 
 # Run AI report with email
 docker run --rm \
-  -e GROQ_API_KEY="your_key" \
+  -e SUBQ_API_KEY="your_key" \
   -e TWELVEDATA_API_KEY="your_key" \
   -e EMAIL_ADDRESS="your@gmail.com" \
   -e EMAIL_PASSWORD="app_password" \
@@ -338,7 +338,7 @@ docker run --rm \
 Create a `.env` file:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+SUBQ_API_KEY=your_subq_api_key
 TWELVEDATA_API_KEY=your_twelvedata_key
 TAVILY_API_KEY=your_tavily_api_key
 EMAIL_SMTP_SERVER=smtp.gmail.com
@@ -371,7 +371,7 @@ The CLI stores data in platform-specific directories:
 - Python 3.8 or higher
 - Internet connection for API access
 - API keys:
-  - Groq API (for AI analysis)
+  - SubQ API (for AI analysis)
   - Twelve Data API (for stock data)
 - SMTP server access (optional, for email reports)
 
@@ -380,7 +380,7 @@ The CLI stores data in platform-specific directories:
 ### Core Dependencies
 - click - CLI framework
 - pandas - Data manipulation
-- groq - AI inference
+- openai - OpenAI-compatible client for SubQ Savant
 - twelvedata - Stock data API
 - yfinance - Historical stock data
 - tavily-python - Market event detection and news search

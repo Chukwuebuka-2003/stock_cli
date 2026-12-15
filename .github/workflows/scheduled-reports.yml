@@ -69,7 +69,7 @@ jobs:
       - name: Generate and send AI-powered report
         env:
           # AI/LLM Configuration
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
 
           # Email Configuration

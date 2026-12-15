@@ -1952,7 +1952,6 @@ def display_sec_filings():
             try:
                 completion = model_client.chat.completions.create(
                     model=model_client.model,
-                    temperature=0.2,
                     messages=[
                         {
                             "role": "system",
@@ -1970,7 +1969,7 @@ def display_sec_filings():
                 )
                 st.markdown(completion.choices[0].message.content)
             except Exception as e:
-                st.error(f"Groq analysis failed: {e}")
+                st.error(f"AI analysis failed: {e}")
 
 
 def display_chat():
@@ -2110,7 +2109,10 @@ def main():
                 st.write(f"- {k}: {'✅ Set' if os.environ.get(k) else '❌ Empty'}")
             
             st.write("**Tavily Key:**", "✅ Set" if os.environ.get("TAVILY_API_KEY") else "❌ Missing")
-            st.write("**Groq Key:**", "✅ Set" if os.environ.get("GROQ_API_KEY") else "❌ Missing")
+            st.write(
+                "**SubQ Key:**",
+                "✅ Set" if (config_mgr.get("subq_api_key") or os.environ.get("SUBQ_API_KEY")) else "❌ Missing",
+            )
             st.write("**CWD:**", os.getcwd())
 
         st.info("💡 Tip: Use `stock-tracker setup-twelvedata` in your terminal to save the key persistently.")

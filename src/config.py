@@ -57,26 +57,18 @@ class Config:
             config["twelvedata_api_key"] = twelve_key2
             logger.info("Applied TWELVEDATA_API_KEY from environment")
 
-        if os.getenv("GROQ_API_KEY"):
-            config["groq_api_key"] = os.getenv("GROQ_API_KEY")
-            logger.info("Using GROQ_API_KEY from environment variable")
+        # LLM Configuration (SubQ Savant 1.4)
+        if os.getenv("SUBQ_API_KEY"):
+            config["subq_api_key"] = os.getenv("SUBQ_API_KEY")
+            logger.info("Using SUBQ_API_KEY from environment variable")
 
-        # LLM Provider Configuration
-        if os.getenv("LLM_PROVIDER"):
-            config["llm_provider"] = os.getenv("LLM_PROVIDER")
-            logger.info(f"Using LLM_PROVIDER from environment: {config['llm_provider']}")
+        if os.getenv("SUBQ_MODEL"):
+            config["subq_model"] = os.getenv("SUBQ_MODEL")
+            logger.info(f"Using SUBQ_MODEL from environment: {config['subq_model']}")
 
-        if os.getenv("GROQ_MODEL"):
-            config["groq_model"] = os.getenv("GROQ_MODEL")
-            logger.info(f"Using GROQ_MODEL from environment: {config['groq_model']}")
-
-        if os.getenv("DOCKER_MODEL_RUNNER_URL"):
-            config["docker_model_runner_url"] = os.getenv("DOCKER_MODEL_RUNNER_URL")
-            logger.info(f"Using DOCKER_MODEL_RUNNER_URL: {config['docker_model_runner_url']}")
-
-        if os.getenv("DOCKER_MODEL_RUNNER_MODEL"):
-            config["docker_model_runner_model"] = os.getenv("DOCKER_MODEL_RUNNER_MODEL")
-            logger.info(f"Using DOCKER_MODEL_RUNNER_MODEL: {config['docker_model_runner_model']}")
+        if os.getenv("SUBQ_BASE_URL"):
+            config["subq_base_url"] = os.getenv("SUBQ_BASE_URL")
+            logger.info(f"Using SUBQ_BASE_URL from environment: {config['subq_base_url']}")
 
         if os.getenv("TAVILY_API_KEY"):
             config["tavily_api_key"] = os.getenv("TAVILY_API_KEY")
@@ -123,16 +115,14 @@ class Config:
                 "password": "",
                 "recipient": "",
             },
-            "groq_api_key": None,
+            "subq_api_key": None,
             "twelvedata_api_key": None,
             "tavily_api_key": None,
             "chroma_host": None,
             "chroma_port": "8000",
-            # LLM Provider Configuration
-            "llm_provider": "groq",  # Options: "groq" or "docker"
-            "groq_model": "openai/gpt-oss-120b",
-            "docker_model_runner_url": "http://localhost:12434/v1",
-            "docker_model_runner_model": "ai/qwen2.5:7B-Q4_0",
+            # LLM Configuration (SubQ Savant 1.4)
+            "subq_model": "subq-savant-1.4",
+            "subq_base_url": "https://api.subq.ai/v1",
         }
         self.save_config(default_config)
         return default_config

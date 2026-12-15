@@ -212,11 +212,11 @@ def chat(query):
 
 @cli.command()
 def setup_ai():
-    """Set up your Groq API key"""
+    """Set up your SubQ API key"""
     config = Config()
-    api_key = click.prompt("Enter your Groq API key", hide_input=True)
-    config.set("groq_api_key", api_key)
-    click.echo("Groq API key saved.")
+    api_key = click.prompt("Enter your SubQ API key", hide_input=True)
+    config.set("subq_api_key", api_key)
+    click.echo("SubQ API key saved.")
 
 
 @cli.command()

@@ -31,7 +31,7 @@ This repository includes three GitHub Actions workflows for automated stock port
 - **🐳 Docker Support**: Run reports in isolated containers
 - **🔒 Secure**: All sensitive data stored in GitHub Secrets
 - **📧 Email Delivery**: Reports sent directly to your email
-- **🤖 AI-Powered**: Uses Groq LLM for intelligent portfolio analysis
+- **🤖 AI-Powered**: Uses SubQ Savant 1.4 for intelligent portfolio analysis
 - **📰 Market Intelligence**: Integrates Tavily API for real-time market event detection
 
 ---
@@ -40,9 +40,9 @@ This repository includes three GitHub Actions workflows for automated stock port
 
 ### Required API Keys
 
-1. **Groq API Key** - For AI-powered analysis
-   - Sign up at: https://console.groq.com
-   - Free tier available
+1. **SubQ API Key** - For AI-powered analysis
+   - Sign up at: https://console.subq.ai
+   - Docs at: https://docs.subq.ai
 
 2. **Twelve Data API Key** - For real-time stock price data
    - Get free key at: https://twelvedata.com/
@@ -74,7 +74,7 @@ Add the following secrets:
 
 #### API Keys
 ```
-GROQ_API_KEY=your_groq_api_key_here
+SUBQ_API_KEY=your_subq_api_key_here
 TWELVEDATA_API_KEY=your_twelvedata_api_key
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
@@ -138,11 +138,10 @@ The workflows are pre-configured with **Automated ChromaDB Service Containers**.
 - Each run spins up a fresh, zero-cost Chroma server.
 - This allows AI-powered analysis to use technical background and portfolio history.
 
-### 5. Local AI Analysis (Local Docker only)
+### 5. AI Provider
 
-- **Workflows:** The GitHub Actions workflows always use **Groq** (set `GROQ_API_KEY` in secrets). GitHub-hosted runners do not provide a Docker Model Runner, so `LLM_PROVIDER=docker` is not used there.
-- **Local use:** To run against a local model, set `LLM_PROVIDER=docker` in your `.env`, start Docker Model Runner, and set `DOCKER_MODEL_RUNNER_URL` (default `http://localhost:12434/v1`) and `DOCKER_MODEL_RUNNER_MODEL` (for example `ai/qwen2.5:7B-Q4_0`).
-- **Note:** Local inference is slower than Groq but needs no API key.
+- The workflows use **SubQ Savant 1.4** (`subq-savant-1.4`) through the OpenAI-compatible SubQ API at `https://api.subq.ai/v1`.
+- Set `SUBQ_API_KEY` in the repository secrets. `SUBQ_MODEL` defaults to `subq-savant-1.4` and `SUBQ_BASE_URL` defaults to `https://api.subq.ai/v1`.
 
 ---
 
@@ -355,14 +354,14 @@ docker build -t stock-tracker:latest .
 
 # Run with your environment variables
 docker run --rm \
-  -e GROQ_API_KEY="your_key" \
+  -e SUBQ_API_KEY="your_key" \
   -e TWELVEDATA_API_KEY="your_key" \
   -e PORTFOLIO_POSITIONS='[{"symbol":"AAPL","quantity":10,"purchase_price":150}]' \
   stock-tracker:latest ai-report
 
 # Test with email
 docker run --rm \
-  -e GROQ_API_KEY="your_key" \
+  -e SUBQ_API_KEY="your_key" \
   -e TWELVEDATA_API_KEY="your_key" \
   -e EMAIL_SMTP_SERVER="smtp.gmail.com" \
   -e EMAIL_SMTP_PORT="587" \
@@ -439,7 +438,7 @@ Track your automation usage:
 
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Cron Schedule Expressions](https://crontab.guru)
-- [Groq API Documentation](https://console.groq.com/docs)
+- [SubQ API Documentation](https://docs.subq.ai)
 - [Twelve Data API Docs](https://twelvedata.com/docs)
 - [Tavily API Documentation](https://docs.tavily.com)
 - [Gmail App Passwords Guide](https://support.google.com/accounts/answer/185833)

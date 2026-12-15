@@ -14,7 +14,7 @@ class BaseAgent(ABC):
         
         Args:
             name: Name of the agent.
-            model_client: Client for the LLM (e.g., Groq client).
+            model_client: Client for the LLM (e.g., SubQ Savant client).
         """
         self.name = name
         self.model_client = model_client
