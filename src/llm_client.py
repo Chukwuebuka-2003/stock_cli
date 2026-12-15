@@ -7,13 +7,12 @@ easy switching between providers via configuration.
 """
 
 import logging
-from typing import Union
 
 logger = logging.getLogger(__name__)
 
 # Default configurations
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
-DEFAULT_DOCKER_MODEL = "ai/qwen2.5:latestQ4_0"
+DEFAULT_DOCKER_MODEL = "ai/qwen2.5:7B-Q4_0"
 DEFAULT_DOCKER_URL = "http://localhost:12434/v1"
 
 
@@ -72,7 +71,7 @@ def create_llm_client(config) -> LLMClientWrapper:
         GROQ_API_KEY: API key for Groq (required if LLM_PROVIDER=groq)
         GROQ_MODEL: Model name for Groq (default: "openai/gpt-oss-120b")
         DOCKER_MODEL_RUNNER_URL: Docker Model Runner endpoint
-        DOCKER_MODEL_RUNNER_MODEL: Model name for Docker (default: "ai/qwen2.5:latestQ4_0")
+        DOCKER_MODEL_RUNNER_MODEL: Model name for Docker (default: "ai/qwen2.5:7B-Q4_0")
     """
     import os
 
@@ -158,7 +157,7 @@ def _create_docker_client(config) -> LLMClientWrapper:
         config.get("docker_model_runner_model", DEFAULT_DOCKER_MODEL)
     )
 
-    logger.info(f"Creating Docker Model Runner LLM client")
+    logger.info("Creating Docker Model Runner LLM client")
     logger.info(f"  Endpoint: {base_url}")
     logger.info(f"  Model: {model}")
 

@@ -9,9 +9,9 @@ from stock_cli.file_paths import CONFIG_PATH
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 env_path = os.path.join(project_root, ".env")
 if os.path.exists(env_path):
-    load_dotenv(env_path, override=True)
+    load_dotenv(env_path)
 else:
-    load_dotenv(override=True)
+    load_dotenv()
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +132,7 @@ class Config:
             "llm_provider": "groq",  # Options: "groq" or "docker"
             "groq_model": "openai/gpt-oss-120b",
             "docker_model_runner_url": "http://localhost:12434/v1",
-            "docker_model_runner_model": "ai/qwen2.5:latestQ4_0",
+            "docker_model_runner_model": "ai/qwen2.5:7B-Q4_0",
         }
         self.save_config(default_config)
         return default_config

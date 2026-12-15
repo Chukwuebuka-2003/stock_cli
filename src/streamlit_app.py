@@ -37,7 +37,7 @@ from src.rag.vector_store import VectorStore
 from src.rag.embeddings import EmbeddingService
 from src.rag.processor import DocumentProcessor
 from src.sec_filings import SECFilingsClient
-from groq import Groq
+from src.llm_client import create_llm_client
 import appdirs
 from stock_cli.file_paths import CONFIG_PATH, POSITIONS_PATH, WATCHLIST_PATH
 
@@ -1905,9 +1905,10 @@ def display_sec_filings():
             st.warning("Enter a question to analyze.")
             return
 
-        groq_key = config.get("groq_api_key")
-        if not groq_key:
-            st.error("Groq API key not configured. Run `stock-tracker setup-ai` first.")
+        try:
+            model_client = create_llm_client(config)
+        except ValueError as exc:
+            st.error(str(exc))
             return
 
         try:
@@ -1947,11 +1948,10 @@ def display_sec_filings():
 
         context_text = "\n\n---\n\n".join(contexts)
 
-        groq_client = Groq(api_key=groq_key)
         with st.spinner("Generating analysis..."):
             try:
-                completion = groq_client.chat.completions.create(
-                    model="openai/gpt-oss-120b",
+                completion = model_client.chat.completions.create(
+                    model=model_client.model,
                     temperature=0.2,
                     messages=[
                         {
@@ -2030,10 +2030,10 @@ def display_chat():
         with status_placeholder, st.spinner("Assistant is thinking..."):
             try:
                 config = get_config_manager()
-                groq_key = config.get("groq_api_key")
-                
-                if not groq_key:
-                    st.error("Groq API key not configured.")
+                try:
+                    model_client = create_llm_client(config)
+                except ValueError as exc:
+                    st.error(str(exc))
                     return
 
                 tavily_key = config.get("tavily_api_key") or os.getenv("TAVILY_API_KEY")
@@ -2054,10 +2054,9 @@ def display_chat():
                     )
                     
                 # Initialize components
-                groq_client = Groq(api_key=groq_key)
                 vector_store = get_vector_store()
                 orchestrator = AgentOrchestrator(
-                    model_client=groq_client,
+                    model_client=model_client,
                     vector_store=vector_store,
                     tavily_api_key=tavily_key,
                     data_fetcher=data_fetcher,

@@ -92,9 +92,10 @@ def ai_report(email, events):
         )
         return
 
-    groq_key = config.get("groq_api_key")
-    if not groq_key:
-        click.echo("Groq API key not configured. Please run 'setup-ai' first.")
+    try:
+        ai_analyzer = AIAnalyzer(config=config)
+    except ValueError as exc:
+        click.echo(str(exc))
         return
 
     portfolio = Portfolio()
@@ -126,7 +127,6 @@ def ai_report(email, events):
 
     # Generate the text report for console display
     text_report = reporting.generate_text_report(portfolio, data_fetcher)
-    ai_analyzer = AIAnalyzer(api_key=groq_key)
     analysis = ai_analyzer.get_analysis(text_report)
 
     # Print clean report to console
@@ -160,9 +160,10 @@ def chat(query):
         query_text = click.prompt("What would you like to know?")
 
     config = Config()
-    groq_key = config.get("groq_api_key")
-    if not groq_key:
-        click.echo("Groq API key not configured. Please run 'setup-ai' first.")
+    try:
+        model_client = create_llm_client(config)
+    except ValueError as exc:
+        click.echo(str(exc))
         return
 
     tavily_key = config.get("tavily_api_key") or os.getenv("TAVILY_API_KEY")
@@ -178,8 +179,7 @@ def chat(query):
 
     # Initialize components
     click.echo("Initializing agents...")
-    groq_client = Groq(api_key=groq_key)
-    
+
     # Initialize RAG
     user_data_dir = appdirs.user_data_dir("StockTrackerCLI", "Chukwuebuka")
     rag_dir = os.path.join(user_data_dir, "rag_storage")
@@ -196,7 +196,7 @@ def chat(query):
     )
     
     orchestrator = AgentOrchestrator(
-        model_client=groq_client,
+        model_client=model_client,
         vector_store=vector_store,
         tavily_api_key=tavily_key,
         data_fetcher=data_fetcher,

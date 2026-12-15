@@ -138,13 +138,11 @@ The workflows are pre-configured with **Automated ChromaDB Service Containers**.
 - Each run spins up a fresh, zero-cost Chroma server.
 - This allows AI-powered analysis to use technical background and portfolio history.
 
-### 5. Local AI Analysis (Optional)
+### 5. Local AI Analysis (Local Docker only)
 
-You can choose to use a local LLM instead of Groq for "all-free" reporting:
-- **Default:** The workflows use **Groq** (set `GROQ_API_KEY` in secrets).
-- **Local Mode:** To use the built-in model runner, set the GitHub Secret `LLM_PROVIDER` to `docker`.
-- **Model:** By default, it uses `ai/granite-4.0-micro:latest` (~1.81GB), which is optimized for GitHub Runners.
-- **Note:** Local AI analysis is slower than Groq but provides an entirely private, zero-cost solution.
+- **Workflows:** The GitHub Actions workflows always use **Groq** (set `GROQ_API_KEY` in secrets). GitHub-hosted runners do not provide a Docker Model Runner, so `LLM_PROVIDER=docker` is not used there.
+- **Local use:** To run against a local model, set `LLM_PROVIDER=docker` in your `.env`, start Docker Model Runner, and set `DOCKER_MODEL_RUNNER_URL` (default `http://localhost:12434/v1`) and `DOCKER_MODEL_RUNNER_MODEL` (for example `ai/qwen2.5:7B-Q4_0`).
+- **Note:** Local inference is slower than Groq but needs no API key.
 
 ---
 

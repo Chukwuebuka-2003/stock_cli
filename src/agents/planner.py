@@ -46,7 +46,7 @@ class PlanningAgent(BaseAgent):
         
         try:
             response = self.model_client.chat.completions.create(
-                model="openai/gpt-oss-120b",
+                model=self.model_client.model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": query}
