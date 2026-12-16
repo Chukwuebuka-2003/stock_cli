@@ -79,7 +79,7 @@ class DecisionAgent(BaseAgent):
         
         try:
             response = self.model_client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model=self.model_client.model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}

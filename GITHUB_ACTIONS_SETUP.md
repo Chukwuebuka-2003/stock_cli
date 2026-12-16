@@ -31,7 +31,7 @@ This repository includes three GitHub Actions workflows for automated stock port
 - **🐳 Docker Support**: Run reports in isolated containers
 - **🔒 Secure**: All sensitive data stored in GitHub Secrets
 - **📧 Email Delivery**: Reports sent directly to your email
-- **🤖 AI-Powered**: Uses Groq LLM for intelligent portfolio analysis
+- **🤖 AI-Powered**: Uses SubQ Savant 1.4 for intelligent portfolio analysis
 - **📰 Market Intelligence**: Integrates Tavily API for real-time market event detection
 
 ---
@@ -40,13 +40,13 @@ This repository includes three GitHub Actions workflows for automated stock port
 
 ### Required API Keys
 
-1. **Groq API Key** - For AI-powered analysis
-   - Sign up at: https://console.groq.com
-   - Free tier available
+1. **SubQ API Key** - For AI-powered analysis
+   - Sign up at: https://console.subq.ai
+   - Docs at: https://docs.subq.ai
 
-2. **Alpha Vantage API Key** - For real-time stock price data
-   - Get free key at: https://www.alphavantage.co/support/#api-key
-   - Free tier: 25 requests/day
+2. **Twelve Data API Key** - For real-time stock price data
+   - Get free key at: https://twelvedata.com/
+   - Free tier: 800 requests/day
 
 3. **Tavily API Key** - For market event detection
    - Sign up at: https://tavily.com
@@ -74,8 +74,8 @@ Add the following secrets:
 
 #### API Keys
 ```
-GROQ_API_KEY=your_groq_api_key_here
-ALPHA_VANTAGE_API_KEY=your_alpha_vantage_api_key
+SUBQ_API_KEY=your_subq_api_key_here
+TWELVEDATA_API_KEY=your_twelvedata_api_key
 TAVILY_API_KEY=your_tavily_api_key_here
 ```
 
@@ -130,6 +130,18 @@ PORTFOLIO_POSITIONS=[{"symbol":"AAPL","quantity":10,"purchase_price":150.0},{"sy
 3. Select report type: `daily`
 4. Click **Run workflow**
 5. Wait for completion and check your email!
+
+### 4. Smart Reasoning (ChromaDB)
+
+The workflows are pre-configured with **Automated ChromaDB Service Containers**. 
+- No setup is required on your part!
+- Each run spins up a fresh, zero-cost Chroma server.
+- This allows AI-powered analysis to use technical background and portfolio history.
+
+### 5. AI Provider
+
+- The workflows use **SubQ Savant 1.4** (`subq-savant-1.4`) through the OpenAI-compatible SubQ API at `https://api.subq.ai/v1`.
+- Set `SUBQ_API_KEY` in the repository secrets. `SUBQ_MODEL` defaults to `subq-savant-1.4` and `SUBQ_BASE_URL` defaults to `https://api.subq.ai/v1`.
 
 ---
 
@@ -286,10 +298,10 @@ print(result)
 
 ### API Rate Limits
 
-**Alpha Vantage (25 requests/day on free tier):**
+**Twelve Data (800 requests/day on free tier):**
 - Scheduled reports use ~1 request per stock per day
 - Cache is 15 minutes (900 seconds)
-- Consider upgrading for larger portfolios
+- Free tier is very generous for small portfolios
 
 **Tavily (1,000 credits/month on free tier):**
 - Event checks use ~2-10 credits per run
@@ -342,15 +354,15 @@ docker build -t stock-tracker:latest .
 
 # Run with your environment variables
 docker run --rm \
-  -e GROQ_API_KEY="your_key" \
-  -e ALPHA_VANTAGE_API_KEY="your_key" \
+  -e SUBQ_API_KEY="your_key" \
+  -e TWELVEDATA_API_KEY="your_key" \
   -e PORTFOLIO_POSITIONS='[{"symbol":"AAPL","quantity":10,"purchase_price":150}]' \
   stock-tracker:latest ai-report
 
 # Test with email
 docker run --rm \
-  -e GROQ_API_KEY="your_key" \
-  -e ALPHA_VANTAGE_API_KEY="your_key" \
+  -e SUBQ_API_KEY="your_key" \
+  -e TWELVEDATA_API_KEY="your_key" \
   -e EMAIL_SMTP_SERVER="smtp.gmail.com" \
   -e EMAIL_SMTP_PORT="587" \
   -e EMAIL_ADDRESS="your@gmail.com" \
@@ -426,8 +438,8 @@ Track your automation usage:
 
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Cron Schedule Expressions](https://crontab.guru)
-- [Groq API Documentation](https://console.groq.com/docs)
-- [Alpha Vantage API Docs](https://www.alphavantage.co/documentation/)
+- [SubQ API Documentation](https://docs.subq.ai)
+- [Twelve Data API Docs](https://twelvedata.com/docs)
 - [Tavily API Documentation](https://docs.tavily.com)
 - [Gmail App Passwords Guide](https://support.google.com/accounts/answer/185833)
 

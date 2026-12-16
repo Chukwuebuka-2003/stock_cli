@@ -5,8 +5,13 @@ from dotenv import load_dotenv
 
 from stock_cli.file_paths import CONFIG_PATH
 
-# Load .env file
-load_dotenv()
+# Load .env file with explicit path resolution
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+env_path = os.path.join(project_root, ".env")
+if os.path.exists(env_path):
+    load_dotenv(env_path)
+else:
+    load_dotenv()
 
 logger = logging.getLogger(__name__)
 
@@ -42,13 +47,40 @@ class Config:
             config = self.create_default_config()
 
         # Override with environment variables if present
-        if os.getenv("TWELVE_DATA_API_KEY"):
-            config["twelvedata_api_key"] = os.getenv("TWELVE_DATA_API_KEY")
-            logger.info("Using TWELVE_DATA_API_KEY from environment variable")
+        twelve_key1 = os.getenv("TWELVE_DATA_API_KEY")
+        twelve_key2 = os.getenv("TWELVEDATA_API_KEY")
+        
+        if twelve_key1:
+            config["twelvedata_api_key"] = twelve_key1
+            logger.info("Applied TWELVE_DATA_API_KEY from environment")
+        elif twelve_key2:
+            config["twelvedata_api_key"] = twelve_key2
+            logger.info("Applied TWELVEDATA_API_KEY from environment")
+
+        # LLM Configuration (SubQ Savant 1.4)
+        if os.getenv("SUBQ_API_KEY"):
+            config["subq_api_key"] = os.getenv("SUBQ_API_KEY")
+            logger.info("Using SUBQ_API_KEY from environment variable")
+
+        if os.getenv("SUBQ_MODEL"):
+            config["subq_model"] = os.getenv("SUBQ_MODEL")
+            logger.info(f"Using SUBQ_MODEL from environment: {config['subq_model']}")
+
+        if os.getenv("SUBQ_BASE_URL"):
+            config["subq_base_url"] = os.getenv("SUBQ_BASE_URL")
+            logger.info(f"Using SUBQ_BASE_URL from environment: {config['subq_base_url']}")
 
         if os.getenv("TAVILY_API_KEY"):
             config["tavily_api_key"] = os.getenv("TAVILY_API_KEY")
             logger.info("Using TAVILY_API_KEY from environment variable")
+
+        if os.getenv("CHROMA_HOST"):
+            config["chroma_host"] = os.getenv("CHROMA_HOST")
+            logger.info(f"Using CHROMA_HOST: {config['chroma_host']}")
+
+        if os.getenv("CHROMA_PORT"):
+            config["chroma_port"] = os.getenv("CHROMA_PORT")
+            logger.info(f"Using CHROMA_PORT: {config['chroma_port']}")
 
         # Override email settings with environment variables if present
         email_settings = config.get("email_settings", {})
@@ -83,9 +115,14 @@ class Config:
                 "password": "",
                 "recipient": "",
             },
-            "groq_api_key": None,
-            "alpha_vantage_api_key": None,
+            "subq_api_key": None,
+            "twelvedata_api_key": None,
             "tavily_api_key": None,
+            "chroma_host": None,
+            "chroma_port": "8000",
+            # LLM Configuration (SubQ Savant 1.4)
+            "subq_model": "subq-savant-1.4",
+            "subq_base_url": "https://api.subq.ai/v1",
         }
         self.save_config(default_config)
         return default_config
